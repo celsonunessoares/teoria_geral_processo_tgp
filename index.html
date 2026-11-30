@@ -2,1661 +2,240 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulado de Teoria Geral do Processo - Concursos Públicos</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --primary-light: #3b82f6;
-            --primary-dark: #1e293b;
-            --secondary: #475569;
-            --accent: #2563eb;
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-
-            --success: #059669;
-            --success-bg: #ecfdf5;
-            --success-border: #a7f3d0;
-
-            --error: #dc2626;
-            --error-bg: #fef2f2;
-            --error-border: #fecaca;
-
-            --warning: #d97706;
-            --warning-bg: #fffbeb;
-
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 40px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-            color: white;
-            padding: 1.5rem 1rem;
-            box-shadow: var(--shadow-md);
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
-
-        .header-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .logo-area h1 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .logo-area span {
-            font-size: 0.85rem;
-            color: #93c5fd;
-            font-weight: 400;
-            display: block;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .main-container {
-            max-width: 1000px;
-            margin: 1.5rem auto 0;
-            padding: 0 1rem;
-            width: 100%;
-            flex: 1;
-        }
-
-        .dashboard-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-color);
-        }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        @media (min-width: 640px) {
-            .dashboard-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        .stat-box {
-            background-color: #f1f5f9;
-            padding: 0.75rem 1rem;
-            border-radius: var(--radius-sm);
-            text-align: center;
-            border: 1px solid #e2e8f0;
-        }
-
-        .stat-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 0.05em;
-        }
-
-        .stat-value {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-top: 0.25rem;
-        }
-
-        .stat-value.success {
-            color: var(--success);
-        }
-
-        .stat-value.error {
-            color: var(--error);
-        }
-
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .progress-bar-bg {
-            background-color: #e2e8f0;
-            height: 10px;
-            border-radius: 999px;
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .progress-bar-fill {
-            background: linear-gradient(90deg, var(--primary-light), var(--accent));
-            height: 100%;
-            width: 0%;
-            transition: width 0.4s ease;
-            border-radius: 999px;
-        }
-
-        .question-card {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-            margin-bottom: 1.5rem;
-            transition: transform 0.2s ease;
-        }
-
-        .question-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .badge-easy {
-            background-color: #dbeafe;
-            color: #1e40af;
-        }
-
-        .badge-medium {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-
-        .badge-topic {
-            background-color: #f1f5f9;
-            color: #334155;
-        }
-
-        .question-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 1.25rem;
-            line-height: 1.5;
-        }
-
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .option-item {
-            display: flex;
-            align-items: flex-start;
-            padding: 0.85rem 1rem;
-            border: 2px solid var(--border-color);
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            background-color: #ffffff;
-            user-select: none;
-        }
-
-        .option-item:hover:not(.disabled) {
-            border-color: var(--primary-light);
-            background-color: #f0f7ff;
-        }
-
-        .option-item.selected {
-            border-color: var(--accent);
-            background-color: #eff6ff;
-            box-shadow: 0 0 0 1px var(--accent);
-        }
-
-        .option-item.correct-answer {
-            border-color: var(--success) !important;
-            background-color: var(--success-bg) !important;
-            color: #064e3b;
-        }
-
-        .option-item.incorrect-answer {
-            border-color: var(--error) !important;
-            background-color: var(--error-bg) !important;
-            color: #7f1d1d;
-        }
-
-        .option-item.disabled {
-            cursor: default;
-        }
-
-        .option-prefix {
-            font-weight: 700;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background-color: #f1f5f9;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 0.85rem;
-            flex-shrink: 0;
-            font-size: 0.85rem;
-        }
-
-        .option-item.selected .option-prefix {
-            background-color: var(--accent);
-            color: white;
-        }
-
-        .option-item.correct-answer .option-prefix {
-            background-color: var(--success);
-            color: white;
-        }
-
-        .option-item.incorrect-answer .option-prefix {
-            background-color: var(--error);
-            color: white;
-        }
-
-        .option-text {
-            font-size: 0.95rem;
-            padding-top: 2px;
-            flex: 1;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem 1.25rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border-radius: var(--radius-sm);
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            gap: 0.5rem;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: white;
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            background-color: #1d4ed8;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .btn-secondary {
-            background-color: #e2e8f0;
-            color: var(--text-main);
-        }
-
-        .btn-secondary:hover {
-            background-color: #cbd5e1;
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-        }
-
-        .btn-outline:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-danger-outline {
-            background-color: transparent;
-            border: 1px solid var(--error-border);
-            color: var(--error);
-        }
-
-        .btn-danger-outline:hover {
-            background-color: var(--error-bg);
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .action-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .feedback-box {
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            margin-top: 1.5rem;
-            border: 1px solid transparent;
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .feedback-box.correct {
-            background-color: var(--success-bg);
-            border-color: var(--success-border);
-            color: #065f46;
-        }
-
-        .feedback-box.incorrect {
-            background-color: var(--error-bg);
-            border-color: var(--error-border);
-            color: #991b1b;
-        }
-
-        .feedback-header {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .explanation-text {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-top: 0.5rem;
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.6);
-            padding: 0.85rem;
-            border-radius: var(--radius-sm);
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-            padding: 1rem;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-card {
-            background: white;
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .modal-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            color: var(--text-main);
-        }
-
-        .modal-body {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 0.75rem;
-        }
-
-        /* Views management */
-        .view-section {
-            display: none;
-        }
-
-        .view-section.active {
-            display: block;
-        }
-
-        /* Final result styling */
-        .result-card {
-            background: white;
-            border-radius: var(--radius-lg);
-            padding: 2rem 1.5rem;
-            text-align: center;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-        }
-
-        .result-title {
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--primary-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .result-subtitle {
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-        }
-
-        .score-circle {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: conic-gradient(var(--accent) var(--score-angle, 0deg), #e2e8f0 0deg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            position: relative;
-        }
-
-        .score-circle::before {
-            content: '';
-            position: absolute;
-            width: 115px;
-            height: 115px;
-            border-radius: 50%;
-            background: white;
-        }
-
-        .score-inner {
-            position: relative;
-            z-index: 2;
-        }
-
-        .score-percent {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary-dark);
-            line-height: 1;
-        }
-
-        .score-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .performance-msg {
-            font-size: 1.1rem;
-            font-weight: 700;
-            padding: 0.85rem 1.25rem;
-            border-radius: var(--radius-md);
-            margin-bottom: 2rem;
-            display: inline-block;
-        }
-
-        /* Review list view */
-        .review-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .review-item {
-            background: white;
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            margin-bottom: 1rem;
-            border-left: 5px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            border-top: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .review-item.status-correct {
-            border-left-color: var(--success);
-        }
-
-        .review-item.status-incorrect {
-            border-left-color: var(--error);
-        }
-
-        .review-item.status-unanswered {
-            border-left-color: var(--text-muted);
-        }
-
-        .review-q-num {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 0.25rem;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JurisPrep Pro — Direito de Ação no CPC/2015 (TGP)</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet" />
+    <!-- Font Awesome para ícones profissionais -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script src="tailwind.config.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
-    <header>
-        <div class="header-content">
-            <div class="logo-area">
-                <h1>⚖️ SIMULADO TGP - AV1</h1>
-                <span>Teoria Geral do Processo • Foco em Direito & Concursos</span>
-            </div>
-            <div class="header-actions">
-                <button class="btn btn-outline" id="btn-header-review">📋 Revisar</button>
-                <button class="btn btn-outline" id="btn-header-reset">🔄 Reiniciar</button>
-            </div>
-        </div>
-    </header>
-
-    <main class="main-container">
-
-        <section class="dashboard-card">
-            <div class="dashboard-grid">
-                <div class="stat-box">
-                    <div class="stat-label">Questão</div>
-                    <div class="stat-value" id="stat-current-q">1 / 40</div>
+    <!-- ===================================================================== -->
+    <!-- MODAL UNIVERSAL DE CONFIRMAÇÃO E ALERTAS (SUBSTITUI ALERT / CONFIRM)  -->
+    <!-- ===================================================================== -->
+    <div id="customModalBackdrop"
+        class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="customModalBox"
+            class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-start gap-4">
+                <div id="modalIconWrap"
+                    class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 text-xl bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
+                    <i id="modalIcon" class="fa-solid fa-triangle-exclamation"></i>
                 </div>
-                <div class="stat-box">
-                    <div class="stat-label">Acertos</div>
-                    <div class="stat-value success" id="stat-correct">0</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Erros</div>
-                    <div class="stat-value error" id="stat-incorrect">0</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-label">Aproveitamento</div>
-                    <div class="stat-value" id="stat-accuracy">0.0%</div>
-                </div>
-            </div>
-            <div class="progress-header">
-                <span>Progresso do Simulado</span>
-                <span id="progress-percent-text">0%</span>
-            </div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progress-bar"></div>
-            </div>
-        </section>
-
-        <section id="quiz-view" class="view-section active">
-            <div class="question-card">
-                <div class="question-meta">
-                    <span class="badge badge-easy" id="q-level">Nível Fácil</span>
-                    <span class="badge badge-topic" id="q-topic">Teoria Geral</span>
-                </div>
-
-                <h2 class="question-title" id="q-text">Carregando enunciado...</h2>
-
-                <div class="options-list" id="options-container">
-                    <!-- Opções inseridas via JS -->
-                </div>
-
-                <div class="feedback-box" id="feedback-panel">
-                    <div class="feedback-header" id="feedback-header">
-                        <!-- Ícone e Resultado -->
-                    </div>
-                    <div class="explanation-text" id="feedback-explanation">
-                        <!-- Explicação didática -->
+                <div class="flex-1">
+                    <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Confirmação</h3>
+                    <p id="modalMessage" class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    <div id="modalExtraOption" class="mt-4 hidden">
+                        <label
+                            class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-slate-100 dark:bg-slate-800/80 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 w-full">
+                            <input type="checkbox" id="modalClearFavoritesCheckbox"
+                                class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500" />
+                            <span class="text-xs font-medium text-slate-700 dark:text-slate-200">Também limpar as
+                                questões marcadas como favoritas neste escopo</span>
+                        </label>
                     </div>
                 </div>
             </div>
-
-            <div class="action-bar">
-                <button class="btn btn-danger-outline" id="btn-reset">Reiniciar Simulado</button>
-                <div style="display: flex; gap: 0.5rem;">
-                    <button class="btn btn-primary" id="btn-submit">Responder</button>
-                    <button class="btn btn-secondary" id="btn-next" style="display: none;">Próxima Questão ➔</button>
-                </div>
-            </div>
-        </section>
-
-        <section id="result-view" class="view-section">
-            <div class="result-card">
-                <h2 class="result-title">🎉 SIMULADO CONCLUÍDO</h2>
-                <p class="result-subtitle">Você respondeu todas as 40 questões do conteúdo programático de TGP.</p>
-
-                <div class="score-circle" id="score-circle">
-                    <div class="score-inner">
-                        <div class="score-percent" id="res-percent">0%</div>
-                        <div class="score-label">APROVEITAMENTO</div>
-                    </div>
-                </div>
-
-                <div id="res-msg-badge" class="performance-msg">
-                    Avaliação de Desempenho
-                </div>
-
-                <div class="dashboard-grid" style="margin-bottom: 2rem;">
-                    <div class="stat-box">
-                        <div class="stat-label">Total de Questões</div>
-                        <div class="stat-value">40</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Acertos</div>
-                        <div class="stat-value success" id="res-correct">0</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Erros</div>
-                        <div class="stat-value error" id="res-incorrect">0</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">% de Erros</div>
-                        <div class="stat-value" id="res-error-percent">0%</div>
-                    </div>
-                </div>
-
-                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                    <button class="btn btn-secondary" id="btn-res-review">📋 Revisar Questões</button>
-                    <button class="btn btn-primary" id="btn-res-restart">🔄 Refazer Simulado</button>
-                </div>
-            </div>
-        </section>
-
-        <section id="review-view" class="view-section">
-            <div class="review-header">
-                <h2>📋 Revisão do Simulado</h2>
-                <button class="btn btn-secondary" id="btn-close-review">⬅️ Voltar ao Simulado</button>
-            </div>
-            <div id="review-list">
-                <!-- Lista de questões revisadas via JS -->
-            </div>
-        </section>
-
-    </main>
-
-    <div class="modal-overlay" id="reset-modal">
-        <div class="modal-card">
-            <h3 class="modal-title">Reiniciar Simulado?</h3>
-            <p class="modal-body">Tem certeza que deseja reiniciar o simulado? Todo o seu progresso e estatísticas
-                salvas serão apagados permanentemente.</p>
-            <div class="modal-actions">
-                <button class="btn btn-secondary" id="btn-modal-cancel">Cancelar</button>
-                <button class="btn btn-primary" style="background-color: var(--error);" id="btn-modal-confirm">Sim,
-                    Reiniciar</button>
+            <div id="modalActions" class="mt-6 flex flex-wrap justify-end gap-3">
+                <!-- Botões injetados dinamicamente -->
             </div>
         </div>
     </div>
 
-    <script>
-        /**
-         * BANCO DE DADOS COMPLETO COM EXATAMENTE 40 QUESTÕES OBJETIVAS
-         * Baseado estritamente no documento PDF "Revisão TGP - AV1".
-         * Gabarito distribuído estrategicamente: 10 A | 10 B | 10 C | 10 D.
-         */
-        const QUESTOES = [{
-                id: 1,
-                nivel: "Fácil",
-                topico: "Meios de Solução",
-                pergunta: "A autotutela é a forma mais remota de solução de conflitos. No ordenamento jurídico brasileiro atual, como a autotutela é tratada?",
-                alternativas: {
-                    A: "É a regra geral para a solução de litígios no direito contemporâneo.",
-                    B: "É excepcional e juridicamente limitada, sendo tipificada como crime no art. 345 do CP, salvo raras exceções legais.",
-                    C: "É estimulada pelo Código de Processo Civil como primeira alternativa antes de ingressar com ação.",
-                    D: "Foi totalmente banida, não existindo qualquer exemplo legal de sua ocorrência no ordenamento."
-                },
-                resposta: "B",
-                explicacao: "Conforme o material de estudo, a autotutela é excepcional e juridicamente limitada. O art. 345 do Código Penal pune o exercício arbitrário das próprias razões, admitindo-se a autotutela apenas em casos excepcionais e dentro dos limites constitucionais e legais (como a greve e o desforço possessório imediato)."
-            },
-            {
-                id: 2,
-                nivel: "Fácil",
-                topico: "Meios de Solução",
-                pergunta: "Em relação às formas de solução dos conflitos na Teoria Geral do Processo, assinale a opção que indica a característica essencial da heterocomposição:",
-                alternativas: {
-                    A: "A solução é construída exclusivamente pelas próprias partes sem qualquer intervenção de terceiros.",
-                    B: "Ocorre a imposição da força por uma das partes sobre a outra sem amparo em normas vigentes.",
-                    C: "Um terceiro atua apenas facilitando o diálogo e a comunicação entre as partes, sem poder decisório.",
-                    D: "Um terceiro imparcial define a solução do conflito de forma vinculante."
-                },
-                resposta: "D",
-                explicacao: "Na heterocomposição, a solução do conflito é definida por um terceiro imparcial. São exemplos característicos a jurisdição estatal prestada pelo Poder Judiciário e a arbitragem."
-            },
-            {
-                id: 3,
-                nivel: "Fácil",
-                topico: "Conciliação x Mediação",
-                pergunta: "De acordo com o art. 165 do CPC, a conciliação e a mediação diferenciam-se técnica e preferencialmente. Assinale a afirmativa correta sobre a conciliação:",
-                alternativas: {
-                    A: "O conciliador atua preferencialmente quando não houver vínculo anterior e pode sugerir soluções para o litígio.",
-                    B: "O conciliador deve limitar-se a restaurar a comunicação, sendo expressamente proibido de apresentar sugestões.",
-                    C: "O conciliador atua obrigatoriamente apenas nos casos em que existir vínculo familiar prévio entre os litigantes.",
-                    D: "O conciliador substitui a vontade das partes e profere uma sentença arbitral definitiva."
-                },
-                resposta: "A",
-                explicacao: "Nos termos do art. 165, §2º, do CPC, o conciliador atua preferencialmente nos casos em que não houver vínculo anterior entre as partes e pode sugerir soluções para o litígio. Lembre-se do macete: Conciliação = pode sugerir."
-            },
-            {
-                id: 4,
-                nivel: "Médio",
-                topico: "Conciliação x Mediação",
-                pergunta: "Em um conflito envolvendo dissolução de sociedade conjugal com longo histórico de relacionamento prévio, o CPC (art. 165, §3º) recomenda a atuação do mediador. Nessa hipótese, o mediador deve:",
-                alternativas: {
-                    A: "Impor uma proposta coercitiva de divisão patrimonial para encerrar o processo rapidamente.",
-                    B: "Apresentar opções de acordo prontas elaboradas por sua própria iniciativa.",
-                    C: "Auxiliar na compreensão dos interesses e restabelecer a comunicação entre as partes, sem propor soluções.",
-                    D: "Atuar como julgador privado proferindo decisão vinculante nos autos."
-                },
-                resposta: "C",
-                explicacao: "Segundo o art. 165, §3º, do CPC, o mediador atua preferencialmente nas causas em que houver vínculo anterior e auxilia os interessados a compreender os interesses e restabelecer a comunicação, sem propor soluções diretamente."
-            },
-            {
-                id: 5,
-                nivel: "Fácil",
-                topico: "Lei da Arbitragem",
-                pergunta: "A arbitragem (Lei nº 9.307/1996) integra a Justiça Multiportas como jurisdição privada. Para que um litígio possa ser submetido à arbitragem, o ordenamento exige que:",
-                alternativas: {
-                    A: "Verse obrigatoriamente sobre direitos indisponíveis de incapazes.",
-                    B: "As partes sejam pessoas capazes e o conflito verse sobre direitos patrimoniais disponíveis.",
-                    C: "Haja autorização e parecer prévio favorável do Ministério Público.",
-                    D: "Trate-se de controvérsia de direito penal público incondicionado."
-                },
-                resposta: "B",
-                explicacao: "A Lei nº 9.307/1996 estabelece expressamente que as pessoas capazes de contratar podem valer-se da arbitragem para dirimir conflitos relativos a direitos patrimoniais disponíveis."
-            },
-            {
-                id: 6,
-                nivel: "Médio",
-                topico: "Lei da Arbitragem",
-                pergunta: "A convenção de arbitragem é o gênero do qual são espécies a cláusula compromissória e o compromisso arbitral. Assinale a alternativa correta quanto à diferença entre ambas:",
-                alternativas: {
-                    A: "A cláusula compromissória é estipulada no contrato antes do surgimento do conflito, enquanto o compromisso arbitral é firmado após o litígio instaurado.",
-                    B: "O compromisso arbitral é inserido preventivamente na minuta do contrato, enquanto a cláusula surge após a lide.",
-                    C: "Ambas dependem de homologação prévia por um juiz de direito estadual para que tenham validade.",
-                    D: "A cláusula compromissória destina-se unicamente a processos trabalhistas individuais."
-                },
-                resposta: "A",
-                explicacao: "A cláusula compromissória é a promessa escrita em contrato para submeter futuros litígios à arbitragem. O compromisso arbitral é o acordo celebrado pelas partes quando o conflito concreto já surgiu."
-            },
-            {
-                id: 7,
-                nivel: "Fácil",
-                topico: "Lei da Arbitragem",
-                pergunta: "Nos termos da Lei nº 9.307/1996, a respeito dos efeitos jurídicos da sentença arbitral proferida pelo árbitro, é correto afirmar que:",
-                alternativas: {
-                    A: "Necessita obrigatoriamente de homologação pelo Poder Judiciário para surtir efeitos.",
-                    B: "Possui natureza meramente opinativa, não vinculando as partes contratantes.",
-                    C: "Pode ser ignorada pelas partes, pois carece de força vinculante no direito brasileiro.",
-                    D: "Produz os mesmos efeitos da sentença judicial e, sendo condenatória, constitui título executivo judicial."
-                },
-                resposta: "D",
-                explicacao: "A sentença arbitral produz, entre as partes e seus sucessores, os mesmos efeitos da sentença proferida pelos órgãos do Poder Judiciário e, sendo condenatória, constitui título executivo judicial."
-            },
-            {
-                id: 8,
-                nivel: "Fácil",
-                topico: "Direito Material x Processual",
-                pergunta: "A doutrina processualista diferencia o Direito Material do Direito Processual. Assinale a alternativa que define adequadamente o Direito Material:",
-                alternativas: {
-                    A: "Compreende o conjunto de regras estritamente operacionais que disciplinam os prazos do recurso de apelação.",
-                    B: "Consiste no ramo voltado unicamente para a divisão de competências administrativas dos tribunais.",
-                    C: "Abrange o conjunto de direitos, deveres e relações jurídicas tuteladas pelo ordenamento jurídico.",
-                    D: "É o instrumento utilizado pelas partes para movimentar a máquina judiciária."
-                },
-                resposta: "C",
-                explicacao: "O Direito Material/Substancial disciplina os direitos, deveres e relações jurídicas em si (ex.: Direito Civil, Penal, do Trabalho), enquanto o Direito Processual fornece os instrumentos para a sua efetivação."
-            },
-            {
-                id: 9,
-                nivel: "Médio",
-                topico: "Direito Material x Processual",
-                pergunta: "O Direito Processual é considerado autônomo e, ao mesmo tempo, instrumental. O caráter instrumental do processo significa que:",
-                alternativas: {
-                    A: "O processo é um fim em si mesmo, devendo a forma prevalecer sobre o direito perseguido.",
-                    B: "Seus institutos e procedimentos servem como meio para a concretização e efetividade do direito material.",
-                    C: "O direito processual não possui princípios próprios e depende das regras do Código Civil.",
-                    D: "As garantias constitucionais podem ser afastadas em nome do cumprimento do rito."
-                },
-                resposta: "B",
-                explicacao: "A instrumentalidade do processo significa que ele não é um fim em si mesmo, mas sim um instrumento ético e técnico destinado a dar efetividade e concretização ao direito material tutelado."
-            },
-            {
-                id: 10,
-                nivel: "Fácil",
-                topico: "Evolução do Direito Processual",
-                pergunta: "A Teoria Geral do Processo identifica quatro fases fundamentais na evolução histórica do estudo do Direito Processual. Assinale a opção que indica a sequência cronológica correta:",
-                alternativas: {
-                    A: "Praxismo → Processualismo Científico → Instrumentalismo → Neoprocessualismo.",
-                    B: "Processualismo Científico → Praxismo → Neoprocessualismo → Instrumentalismo.",
-                    C: "Instrumentalismo → Praxismo → Processualismo Científico → Neoprocessualismo.",
-                    D: "Neoprocessualismo → Instrumentalismo → Processualismo Científico → Praxismo."
-                },
-                resposta: "A",
-                explicacao: "A sequência histórica da evolução da ciência processual é: 1. Praxismo (sincretista/procedimentalista) → 2. Processualismo Científico (Bülow) → 3. Instrumentalismo → 4. Neoprocessualismo (formalismo valorativo)."
-            },
-            {
-                id: 11,
-                nivel: "Fácil",
-                topico: "Evolução do Direito Processual",
-                pergunta: "A primeira fase da evolução histórica do estudo do processo, denominada Praxismo, também é conhecida na doutrina por outras nomenclaturas. São sinônimos da fase do Praxismo:",
-                alternativas: {
-                    A: "Formalismo ético, valorativo e neoprocessual.",
-                    B: "Fase científica, autônoma e dogmática.",
-                    C: "Fase teleológica e de efetividade ampla.",
-                    D: "Fase sincretista, imanentista ou procedimentalista."
-                },
-                resposta: "D",
-                explicacao: "Conforme a síntese do material, o Praxismo é também qualificado como sincretista, imanentista ou procedimentalista, período em que não havia clara separação entre direito material e processual."
-            },
-            {
-                id: 12,
-                nivel: "Fácil",
-                topico: "Evolução do Direito Processual",
-                pergunta: "O marco teórico da fase do Processualismo Científico é a sistematização da autonomia do Direito Processual e da relação jurídica processual. Esse avanço é associado historicamente ao jurista:",
-                alternativas: {
-                    A: "Eduardo Couture.",
-                    B: "Francesco Carnelutti.",
-                    C: "Oskar Von Bülow.",
-                    D: "Giuseppe Chiovenda."
-                },
-                resposta: "C",
-                explicacao: "O Processualismo Científico é associado a Oskar Von Bülow (com sua obra de 1868 sobre as exceções e pressupostos processuais), responsável pela construção científica e autônoma do Direito Processual."
-            },
-            {
-                id: 13,
-                nivel: "Médio",
-                topico: "Evolução do Direito Processual",
-                pergunta: "O Neoprocessualismo representa a etapa contemporânea da ciência processual. Uma das principais características dessa fase é:",
-                alternativas: {
-                    A: "O retorno ao praxismo medieval sem separação entre direito material e processo.",
-                    B: "O formalismo ético ou valorativo, pautado pelos valores constitucionais e direitos fundamentais.",
-                    C: "O culto sacralizado às formas processuais acima de qualquer valor de justiça.",
-                    D: "A desvinculação absoluta entre o Código de Processo Civil e a Constituição Federal."
-                },
-                resposta: "B",
-                explicacao: "O Neoprocessualismo relaciona o processo aos valores constitucionais e direitos fundamentais, sendo também denominado formalismo ético ou valorativo."
-            },
-            {
-                id: 14,
-                nivel: "Fácil",
-                topico: "CF e Processo",
-                pergunta: "O artigo 1º do Código de Processo Civil consagra a filtragem constitucional ao dispor expressamente que o processo civil será ordenado, disciplinado e interpretado conforme:",
-                alternativas: {
-                    A: "Os valores e as normas fundamentais estabelecidos na Constituição da República Federativa do Brasil.",
-                    B: "Os costumes locais e o livre arbítrio individual de cada julgador.",
-                    C: "Os regimentos internos dos Tribunais de Justiça Estaduais em caráter exclusivo.",
-                    D: "As doutrinas procedimentais do século XIX."
-                },
-                resposta: "A",
-                explicacao: "Art. 1º do CPC: 'O processo civil será ordenado, disciplinado e interpretado conforme os valores e as normas fundamentais estabelecidos na Constituição da República Federativa do Brasil, observando-se as disposições deste Código.'"
-            },
-            {
-                id: 15,
-                nivel: "Fácil",
-                topico: "Justiça Multiportas",
-                pergunta: "O conceito moderno de Justiça Multiportas propõe uma reorganização do sistema de solução de litígios. Esse modelo caracteriza-se por:",
-                alternativas: {
-                    A: "Exigir a obrigatoriedade da via judicial estatal para 100% dos conflitos da sociedade.",
-                    B: "Proibir o uso da arbitragem em disputas de natureza contratual.",
-                    C: "Permitir apenas a conciliação realizada perante cartórios extrajudiciais.",
-                    D: "Oferecer diferentes mecanismos adequados para a solução dos conflitos (judiciais e extrajudiciais)."
-                },
-                resposta: "D",
-                explicacao: "A Justiça Multiportas representa a coexistência de diferentes mecanismos de solução de controvérsias (jurisdição estatal, arbitragem, conciliação e mediação), permitindo a escolha da via mais adequada para cada caso."
-            },
-            {
-                id: 16,
-                nivel: "Médio",
-                topico: "Justiça Multiportas",
-                pergunta: "Com base na organização da tutela jurisdicional no Brasil apresentada no material de revisão, a jurisdição diferencia-se em pública e privada. É correto afirmar que:",
-                alternativas: {
-                    A: "A jurisdição privada é exercida pelos juízes de direito estaduais.",
-                    B: "O STF integra a estrutura da jurisdição privada para arbitragens internacionais.",
-                    C: "A jurisdição pública é exercida por órgãos do Poder Judiciário, enquanto a arbitragem é tratada como jurisdição privada.",
-                    D: "A Justiça especializada abrange unicamente a Justiça Estadual e a Federal."
-                },
-                resposta: "C",
-                explicacao: "Conforme o material de estudo, a jurisdição pública é prestada pelos órgãos do Poder Judiciário (Justiça comum e especializada, tendo o STF no topo para questões constitucionais), enquanto a arbitragem é tratada como jurisdição privada."
-            },
-            {
-                id: 17,
-                nivel: "Fácil",
-                topico: "Ação - Interesse e Legitimidade",
-                pergunta: "A ação é o direito subjetivo de provocar a atividade jurisdicional. Conforme preceitua o artigo 17 do Código de Processo Civil, para postular em juízo é preciso ter:",
-                alternativas: {
-                    A: "Capacidade financeira e depósito prévio de caução.",
-                    B: "Interesse e legitimidade.",
-                    C: "Autorização prévia do réu.",
-                    D: "Patrimônio disponível e advogado público."
-                },
-                resposta: "B",
-                explicacao: "Nos termos do art. 17 do CPC: 'Para postular em juízo é necessário ter interesse e legitimidade.'"
-            },
-            {
-                id: 18,
-                nivel: "Fácil",
-                topico: "Ação - Interesse e Legitimidade",
-                pergunta: "O interesse processual é requisito indispensável para a apreciação do mérito. De acordo com a doutrina referenciada no material, o interesse de agir traduz-se no binômio:",
-                alternativas: {
-                    A: "Necessidade e utilidade da tutela jurisdicional pretendida.",
-                    B: "Conveniência e gratuidade do processo.",
-                    C: "Celeridade e oportunidade do direito pleiteado.",
-                    D: "Moralidade e razoabilidade do autor."
-                },
-                resposta: "A",
-                explicacao: "O interesse processual relaciona-se à necessidade de recorrer ao Judiciário para obter o bem da vida e à utilidade do provimento jurisdicional buscado para sanar a lesão ou ameaça a direito."
-            },
-            {
-                id: 19,
-                nivel: "Médio",
-                topico: "Ação - Interesse e Legitimidade",
-                pergunta: "O artigo 18 do CPC fixa a regra geral referente à legitimidade extraordinária (substituição processual). Assinale a afirmativa que expressa corretamente o comando do dispositivo:",
-                alternativas: {
-                    A: "É permitido pleitear direito alheio em nome próprio em qualquer hipótese independentemente de lei.",
-                    B: "Ninguém pode defender direito próprio em juízo sem expressa anuência do réu.",
-                    C: "Apenas entidades da administração pública possuem legitimidade extraordinária no Brasil.",
-                    D: "Ninguém poderá pleitear direito alheio em nome próprio, salvo quando autorizado pelo ordenamento jurídico."
-                },
-                resposta: "D",
-                explicacao: "Art. 18 do CPC: 'Ninguém poderá pleitear direito alheio em nome próprio, salvo quando autorizado pelo ordenamento jurídico.' Essa é a regra da legitimidade ordinária com a ressalva da extraordinária."
-            },
-            {
-                id: 20,
-                nivel: "Médio",
-                topico: "Princípio do Devido Processo Legal",
-                pergunta: "O princípio do Devido Processo Legal (Art. 5º, LIV, CF) possui dimensão formal e material. A dimensão material (substantiva) desse princípio atua assegurando:",
-                alternativas: {
-                    A: "Apenas o cumprimento dos prazos processuais estipulados em dias úteis.",
-                    B: "O recolhimento pontual das taxas judiciárias e custas iniciais.",
-                    C: "A justiça da decisão, a proporcionalidade, a razoabilidade e a vedação ao arbítrio.",
-                    D: "A realização obrigatória de sustentações orais presenciais."
-                },
-                resposta: "C",
-                explicacao: "A dimensão formal diz respeito ao respeito ao rito e procedimentos. A dimensão material (ou substantiva) do devido processo legal volta-se ao conteúdo do julgado: justiça, proporcionalidade, razoabilidade e vedação ao arbítrio estatário."
-            },
-            {
-                id: 21,
-                nivel: "Fácil",
-                topico: "Princípio da Inércia",
-                pergunta: "O princípio da inércia da jurisdição determina que o Estado-Juiz, em regra, aguarda provocação (nemo iudex sine actore). Após devidamente provocado, qual o princípio que comanda o andamento do processo?",
-                alternativas: {
-                    A: "Impulso oficial.",
-                    B: "Sobrestamento obrigatório.",
-                    C: "Inércia continuada.",
-                    D: "Revisão compulsória."
-                },
-                resposta: "A",
-                explicacao: "O processo começa por iniciativa da parte (inércia), mas se desenvolve por impulso oficial, cabendo ao juiz dar andamento aos atos processuais necessários à entrega da tutela jurisdicional."
-            },
-            {
-                id: 22,
-                nivel: "Médio",
-                topico: "Princípio da Inércia",
-                pergunta: "Embora a inércia seja a regra da jurisdição, o ordenamento jurídico contempla exceções pontuais em que o magistrado pode atuar de ofício. Assinale a opção que indica uma exceção citada no material:",
-                alternativas: {
-                    A: "Ajuizamento de ação de cobrança de aluguel privado sem pedido do locador.",
-                    B: "Concessão de medidas protetivas de urgência e correção de erros materiais.",
-                    C: "Execução forçada de contrato comercial sem provocação do credor.",
-                    D: "Propositura autônoma de ação de alimentos pelo juiz."
-                },
-                resposta: "B",
-                explicacao: "O material destaca como exceções pontuais à inércia a atuação de ofício em matérias de interesses superiores, incluindo controle de constitucionalidade, medidas protetivas de urgência e correção de erros materiais."
-            },
-            {
-                id: 23,
-                nivel: "Fácil",
-                topico: "Princípio do Juiz Natural",
-                pergunta: "O princípio do Juiz Natural (art. 5º, XXXVII e LIII, CF) é garantia de imparcialidade no julgamento. Esse princípio proíbe expressamente no Brasil:",
-                alternativas: {
-                    A: "A existência de varas especializadas em matérias de família ou falências.",
-                    B: "A criação de juizados especiais cíveis estaduais.",
-                    C: "O julgamento de recursos por câmaras especializadas em tribunais.",
-                    D: "A criação de tribunais ou juízos de exceção."
-                },
-                resposta: "D",
-                explicacao: "O princípio do Juiz Natural garante que a competência do julgador seja definida por regras objetivas prévias à ocorrência dos fatos, proibindo expressamente os tribunais de exceção (criados post facto)."
-            },
-            {
-                id: 24,
-                nivel: "Médio",
-                topico: "Princípio do Juiz Natural",
-                pergunta: "Em relação ao Juiz Natural e à jurisprudência consolidada dos Tribunais Superiores, a Súmula 704 do STF estabelece que:",
-                alternativas: {
-                    A: "Viola o juiz natural o julgamento realizado por magistrado substituto convocado.",
-                    B: "É nula a sentença proferida por juízo especializado em falências.",
-                    C: "Não ofende o princípio do juiz natural a atração por continência ou conexão ao foro por prerrogativa de função de um dos denunciados.",
-                    D: "Fica vedada a reunião de processos conexos perante o mesmo juiz."
-                },
-                resposta: "C",
-                explicacao: "Súmula 704 do STF: 'Não ofende o princípio do juiz natural a atração por continência ou conexão ao foro por prerrogativa de função de um dos denunciados.'"
-            },
-            {
-                id: 25,
-                nivel: "Fácil",
-                topico: "Princípio do Contraditório",
-                pergunta: "O princípio do contraditório (art. 5º, LV, CF) evoluiu de um conceito meramente formal para uma visão substancial. A fórmula que traduz o contraditório pleno contemporâneo é:",
-                alternativas: {
-                    A: "Notificação + Revelia.",
-                    B: "Informação + Reação + Poder de influência.",
-                    C: "Citação + Confissão ficta.",
-                    D: "Publicação + Prazo em dobro."
-                },
-                resposta: "B",
-                explicacao: "O contraditório moderno não se limita ao binômio 'informação + possibilidade de reação', exigindo também o 'poder de influência', ou seja, a oportunidade real de afetar o convencimento do julgador."
-            },
-            {
-                id: 26,
-                nivel: "Médio",
-                topico: "Princípio do Contraditório",
-                pergunta: "O art. 10 do CPC veda categoricamente a 'decisão-surpresa'. Essa proibição significa que o juiz:",
-                alternativas: {
-                    A: "Não pode decidir com base em fundamento a respeito do qual não se deu às partes oportunidade de se manifestar, ainda que se trate de matéria cognoscível de ofício.",
-                    B: "É proibido de indeferir liminares de tutela de urgência sem ouvir previamente a parte ré.",
-                    C: "Deve obrigatoriamente realizar sustentação oral antes de qualquer julgamento monocrático.",
-                    D: "Só pode aplicar súmulas vinculantes se houver prévio pedido das partes na petição inicial."
-                },
-                resposta: "A",
-                explicacao: "Art. 10 do CPC: 'O juiz não pode decidir, em grau algum de jurisdição, com base em fundamento a respeito do qual não se tenha dado às partes oportunidade de se manifestar, ainda que se trate de matéria sobre a qual deva decidir de ofício.'"
-            },
-            {
-                id: 27,
-                nivel: "Médio",
-                topico: "Princípio do Contraditório",
-                pergunta: "O contraditório diferido (ou postergado) ocorre quando a oitiva prévia da parte contrária pode comprometer a eficácia da medida. Um exemplo prático citado no material é:",
-                alternativas: {
-                    A: "A réplica do autor em ação monitória.",
-                    B: "A manifestação sobre laudo pericial já juntado aos autos.",
-                    C: "A apresentação de contestações em processos ordinários.",
-                    D: "A decretação de interceptações telefônicas."
-                },
-                resposta: "D",
-                explicacao: "Em medidas sigilosas urgentes, como as interceptações telefônicas ou buscas e apreensões, o contraditório é diferido (postergado para momento posterior) para evitar o perecimento da prova e garantir a efetividade da medida."
-            },
-            {
-                id: 28,
-                nivel: "Fácil",
-                topico: "Princípio da Ampla Defesa",
-                pergunta: "A ampla defesa (art. 5º, LV, CF) desdobra-se em duas vertentes fundamentais. São elas:",
-                alternativas: {
-                    A: "Defesa prévia e recurso compulsório.",
-                    B: "Defesa patrimonial e assistência social.",
-                    C: "Defesa técnica (por profissional habilitado) e autodefesa (versão dos fatos ou silêncio).",
-                    D: "Defesa oral e manifestação escrita obrigatória."
-                },
-                resposta: "C",
-                explicacao: "A ampla defesa compreende a defesa técnica (prestada obrigatoriamente por advogado/defensor) e a autodefesa (direito do próprio acusado de apresentar sua versão ou exercer o direito ao silêncio)."
-            },
-            {
-                id: 29,
-                nivel: "Médio",
-                topico: "Princípio da Ampla Defesa",
-                pergunta: "A respeito da ampla defesa e do direito administrativo disciplinar, a Súmula Vinculante nº 5 do STF possui o seguinte enunciado:",
-                alternativas: {
-                    A: "É obrigatória a presença de advogado em todas as fases do processo administrativo disciplinar.",
-                    B: "A falta de defesa técnica por advogado no processo administrativo disciplinar não ofende a Constituição.",
-                    C: "O processo administrativo sem contestação escrita é nulo de pleno direito.",
-                    D: "Apenas defensores públicos podem atuar em PADs estaduais e federais."
-                },
-                resposta: "B",
-                explicacao: "Súmula Vinculante nº 5 do STF: 'A falta de defesa técnica por advogado no processo administrativo disciplinar não ofende a Constituição.'"
-            },
-            {
-                id: 30,
-                nivel: "Médio",
-                topico: "Princípio da Ampla Defesa",
-                pergunta: "Em julgado do TJDFT citado no material de estudo sobre o exercício da ampla defesa e o silêncio seletivo do réu, considerou-se caracterizado o cerceamento de defesa quando:",
-                alternativas: {
-                    A: "A audiência é encerrada sem permitir que a defesa faça perguntas ao réu que optou pelo silêncio seletivo.",
-                    B: "O juiz indefere a oitiva de testemunhas não arroladas no prazo legal.",
-                    C: "O advogado do réu não comparece à audiência justificando motivo de saúde.",
-                    D: "O Ministério Público requer o aditamento da denúncia após a instrução."
-                },
-                resposta: "A",
-                explicacao: "O TJDFT decidiu que, mesmo que o réu opte pelo silêncio seletivo (respondendo apenas às perguntas de sua defesa), o encerramento prematuro da audiência impedindo os questionamentos da própria defesa gera nulidade por cerceamento de defesa."
-            },
-            {
-                id: 31,
-                nivel: "Fácil",
-                topico: "Duração Razoável do Processo",
-                pergunta: "O princípio da Duração Razoável do Processo (art. 5º, LXXVIII, CF) busca evitar a mora judicial indevida. De acordo com a orientação do material, a celeridade processual:",
-                alternativas: {
-                    A: "Exige o julgamento imediato da causa no mesmo dia da propositura.",
-                    B: "Autoriza o juiz a dispensar a fase probatória sempre que desejar encerrar a pauta.",
-                    C: "Significa que a pressa deve prevalecer sobre o devido processo legal.",
-                    D: "Não se confunde com pressa, devendo-se evitar demoras indevidas sem sacrificar a prova necessária."
-                },
-                resposta: "D",
-                explicacao: "A celeridade processual não significa pressa desenfreada ou atropelo de garantias; o processo deve durar o tempo necessário para a adequada produção probatória e prestação de uma justiça de qualidade."
-            },
-            {
-                id: 32,
-                nivel: "Fácil",
-                topico: "Princípio da Boa-fé Objetiva",
-                pergunta: "O artigo 5º do CPC impõe o dever de boa-fé a todos os participantes do processo. A boa-fé objetiva processual traduz-se em:",
-                alternativas: {
-                    A: "Investigação dos sentimentos íntimos ou intenções secretas do litigante.",
-                    B: "Exigência de declaração sob pena de perjúrio em todas as petições.",
-                    C: "Um padrão ético de comportamento processual voltado à conduta objetivamente verificável.",
-                    D: "Uma regra aplicável exclusivamente à conduta do autor da demanda."
-                },
-                resposta: "C",
-                explicacao: "A boa-fé objetiva é um padrão ético e de lealdade comportamental objetivamente aferível no processo, independentemente da análise da intenção psicológica íntima da parte."
-            },
-            {
-                id: 33,
-                nivel: "Médio",
-                topico: "Princípio da Boa-fé Objetiva",
-                pergunta: "A proibição do 'venire contra factum proprium', derivada do princípio da boa-fé objetiva no processo civil, veda:",
-                alternativas: {
-                    A: "A interposição de recursos legalmente previstos contra decisões interlocutórias.",
-                    B: "O comportamento contraditório que descumpra legítimas expectativas criadas na outra parte.",
-                    C: "A propositura de reconvenção no prazo da contestação.",
-                    D: "A desistência da ação aprovada pela parte contrária."
-                },
-                resposta: "B",
-                explicacao: "A vedação ao comportamento contraditório (venire contra factum proprium) impede que uma parte adote uma conduta incompatível com atos ou comportamentos anteriores que geraram legítima expectativa na outra parte."
-            },
-            {
-                id: 34,
-                nivel: "Fácil",
-                topico: "Princípio da Cooperação",
-                pergunta: "O artigo 6º do CPC estabelece o princípio da cooperação entre os sujeitos do processo. Esse princípio fundamenta-se na concepção do processo civil como:",
-                alternativas: {
-                    A: "Uma comunidade de trabalho voltada a uma decisão justa e efetiva.",
-                    B: "Um combate formal entre partes adversárias sem intervenção do juiz.",
-                    C: "Um procedimento estritamente inquisitorial comandado pelo magistrado.",
-                    D: "Um negócio privado regido pela autonomia da vontade irrestrita."
-                },
-                resposta: "A",
-                explicacao: "Art. 6º do CPC: Todos os sujeitos do processo devem cooperar entre si para que se obtenha, em tempo razoável, decisão de mérito justa e efetiva. O processo é visto como uma 'comunidade de trabalho'."
-            },
-            {
-                id: 35,
-                nivel: "Médio",
-                topico: "Princípio da Cooperação",
-                pergunta: "No modelo cooperativo de processo civil, atribuem-se deveres específicos ao magistrado. Assinale a opção que indica deveres do juiz decorrentes da cooperação:",
-                alternativas: {
-                    A: "Punição imediata, sigilo de atos, revelia automática e indeferimento sem oitiva.",
-                    B: "Substituição probatória total do autor e advocacia administrativa interna.",
-                    C: "Instauração de ofício de litígios societários privados sem provocação.",
-                    D: "Prevenção, esclarecimento, consulta e auxílio."
-                },
-                resposta: "D",
-                explicacao: "Os deveres do juiz no modelo cooperativo são: Prevenção (apontar falhas para correção), Esclarecimento (esclarecer dúvidas/pedidos), Consulta (ouvir as partes antes de decidir) e Auxílio (ajudar na superação de obstáculos probatórios)."
-            },
-            {
-                id: 36,
-                nivel: "Médio",
-                topico: "Motivação das Decisões",
-                pergunta: "A motivação das decisões judiciais (Art. 93, IX, CF e Art. 489, §1º, CPC) é garantia constitucional contra o arbítrio. Não se considera fundamentada a decisão que:",
-                alternativas: {
-                    A: "Analisa detalhadamente as provas testemunhais produzidas nos autos.",
-                    B: "Enfrenta todos os argumentos capazes de infirmar a conclusão adotada pelo julgador.",
-                    C: "Limita-se à indicação, à reprodução ou à paráfrase de ato normativo, sem explicar sua relação com a causa.",
-                    D: "Aplica precedente jurisprudencial explicando sua enquadração fática ao caso."
-                },
-                resposta: "C",
-                explicacao: "Conforme o art. 489, §1º, I, do CPC, não se considera fundamentada a decisão judicial que se limitar à indicação, reprodução ou paráfrase de ato normativo, sem explicar sua relação com o caso concreto."
-            },
-            {
-                id: 37,
-                nivel: "Fácil",
-                topico: "Casos Práticos",
-                pergunta: "Em um conflito entre vizinhos que possuem convivência diária e desejam preservar a relação harmoniosa sem impor soluções coercitivas, qual meio autocompositivo é o mais adequado?",
-                alternativas: {
-                    A: "A mediação, pois restaura a comunicação e auxilia na busca de soluções consensuais.",
-                    B: "A autotutela, autorizando o uso da força física para impor o direito.",
-                    C: "A arbitragem compulsória determinada pelo juiz de paz.",
-                    D: "A propositura imediata de ação penal privada irreconciliável."
-                },
-                resposta: "A",
-                explicacao: "Havendo vínculo anterior e contínuo (como a vizinhança), a mediação é o mecanismo preferencial, pois visa restabelecer a comunicação e o diálogo sem impor propostas pré-fabricadas."
-            },
-            {
-                id: 38,
-                nivel: "Médio",
-                topico: "Casos Práticos",
-                pergunta: "Se uma sentença arbitral condenatória transitada em julgado não for cumprida espontaneamente pelo devedor, o credor deverá promover a sua execução perante:",
-                alternativas: {
-                    A: "O próprio árbitro, que detém poder de penhora sobre bens do devedor.",
-                    B: "O Poder Judiciário estatal, pois a sentença arbitral constitui título executivo judicial.",
-                    C: "A câmara de arbitragem via sanção administrativa compulsória.",
-                    D: "A Polícia Civil para lavratura de auto de penhora coercitiva."
-                },
-                resposta: "B",
-                explicacao: "O árbitro não possui o poder de imperium (execução forçada sobre bens/pessoas). Sendo a sentença arbitral um título executivo judicial (CPC, art. 515, VII), sua execução forçada deve ser proposta perante o Poder Judiciário estatal."
-            },
-            {
-                id: 39,
-                nivel: "Médio",
-                topico: "Casos Práticos",
-                pergunta: "Um cidadão ingressou com ação de cobrança referente a uma dívida que já havia sido paga e quitada regularmente pelo devedor meses antes. O juiz deverá extinguir o processo por ausência de:",
-                alternativas: {
-                    A: "Legitimidade extraordinária.",
-                    B: "Capacidade civil do autor.",
-                    C: "Competência absoluta.",
-                    D: "Interesse processual (utilidade e necessidade da tutela)."
-                },
-                resposta: "D",
-                explicacao: "Se o débito já foi voluntariamente quitado, a ação judicial não trará qualquer utilidade ou necessidade prática ao autor. Ocorre, portanto, a ausência de interesse processual (interesse de agir)."
-            },
-            {
-                id: 40,
-                nivel: "Fácil",
-                topico: "Evolução do Direito Processual",
-                pergunta: "A fase do Instrumentalismo no Direito Processual brasileiro destacou-se a partir dos anos 1980. Essa etapa caracteriza-se fundamentalmente por:",
-                alternativas: {
-                    A: "Colocar a pureza das formas processuais acima da justiça material.",
-                    B: "Defender o retorno do sincretismo e o fim dos códigos de processo.",
-                    C: "Enfatizar o processo como instrumento ético de concretização e efetividade do direito material.",
-                    D: "Negar a interferência dos direitos fundamentais no julgamento do processo civil."
-                },
-                resposta: "C",
-                explicacao: "A fase do Instrumentalismo enfatiza a função social e política do processo como instrumento a serviço da efetividade do direito material e da justiça social."
-            }
-        ];
+    <!-- ===================================================================== -->
+    <!-- NOTIFICAÇÃO TOAST                                                     -->
+    <!-- ===================================================================== -->
+    <div id="toastContainer"
+        class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
-        const STORAGE_KEY = "simulado_tgp_av1_state_v1";
+    <!-- ===================================================================== -->
+    <!-- HEADER MOBILE                                                         -->
+    <!-- ===================================================================== -->
+    <header
+        class="lg:hidden sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <button id="mobileMenuBtn" aria-label="Abrir Menu"
+                class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold shadow-sm">
+                    <i class="fa-solid fa-scale-balanced text-sm"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-sm tracking-tight block leading-none">JurisPrep Pro</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Direito de Ação • CPC/2015</span>
+                </div>
+            </div>
+        </div>
+        <button id="themeToggleMobile" aria-label="Alternar Tema"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+        </button>
+    </header>
 
-        let state = {
-            currentIndex: 0,
-            userAnswers: new Array(QUESTOES.length).fill(null),
-            correctCount: 0,
-            incorrectCount: 0,
-            isAnswered: new Array(QUESTOES.length).fill(false)
-        };
+    <!-- ===================================================================== -->
+    <!-- LAYOUT PRINCIPAL (SIDEBAR + ÁREA DE CONTEÚDO)                         -->
+    <!-- ===================================================================== -->
+    <div class="flex-1 flex relative">
 
-        // DOM Elements
-        const statCurrentQ = document.getElementById("stat-current-q");
-        const statCorrect = document.getElementById("stat-correct");
-        const statIncorrect = document.getElementById("stat-incorrect");
-        const statAccuracy = document.getElementById("stat-accuracy");
-        const progressBar = document.getElementById("progress-bar");
-        const progressPercentText = document.getElementById("progress-percent-text");
+        <!-- Overlay Sidebar Mobile -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 
-        const qLevel = document.getElementById("q-level");
-        const qTopic = document.getElementById("q-topic");
-        const qText = document.getElementById("q-text");
-        const optionsContainer = document.getElementById("options-container");
-        const feedbackPanel = document.getElementById("feedback-panel");
-        const feedbackHeader = document.getElementById("feedback-header");
-        const feedbackExplanation = document.getElementById("feedback-explanation");
-
-        const btnSubmit = document.getElementById("btn-submit");
-        const btnNext = document.getElementById("btn-next");
-        const btnReset = document.getElementById("btn-reset");
-
-        const quizView = document.getElementById("quiz-view");
-        const resultView = document.getElementById("result-view");
-        const reviewView = document.getElementById("review-view");
-
-        const resetModal = document.getElementById("reset-modal");
-
-        function loadState() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (parsed && Array.isArray(parsed.userAnswers) && parsed.userAnswers.length === QUESTOES.length) {
-                        state = parsed;
-                    }
-                }
-            } catch (e) {
-                console.error("Erro ao carregar estado do localStorage:", e);
-            }
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.error("Erro ao salvar estado no localStorage:", e);
-            }
-        }
-
-        function clearState() {
-            localStorage.removeItem(STORAGE_KEY);
-            state = {
-                currentIndex: 0,
-                userAnswers: new Array(QUESTOES.length).fill(null),
-                correctCount: 0,
-                incorrectCount: 0,
-                isAnswered: new Array(QUESTOES.length).fill(false)
-            };
-        }
-
-        function updateDashboard() {
-            const total = QUESTOES.length;
-            const answeredTotal = state.correctCount + state.incorrectCount;
-
-            statCurrentQ.textContent = `${Math.min(state.currentIndex + 1, total)} / ${total}`;
-            statCorrect.textContent = state.correctCount;
-            statIncorrect.textContent = state.incorrectCount;
-
-            const accuracy = answeredTotal > 0 ? ((state.correctCount / answeredTotal) * 100).toFixed(1) : "0.0";
-            statAccuracy.textContent = `${accuracy}%`;
-
-            const progress = ((answeredTotal / total) * 100).toFixed(0);
-            progressBar.style.width = `${progress}%`;
-            progressPercentText.textContent = `${progress}%`;
-        }
-
-        function renderQuestion() {
-            if (state.currentIndex >= QUESTOES.length) {
-                showResultView();
-                return;
-            }
-
-            switchView(quizView);
-
-            const q = QUESTOES[state.currentIndex];
-            const answered = state.isAnswered[state.currentIndex];
-            const selectedOpt = state.userAnswers[state.currentIndex];
-
-            // Set metadata
-            qLevel.textContent = `Nível ${q.nivel}`;
-            qLevel.className = `badge ${q.nivel === 'Fácil' ? 'badge-easy' : 'badge-medium'}`;
-            qTopic.textContent = q.topico;
-            qText.textContent = `${q.id}. ${q.pergunta}`;
-
-            // Render options
-            optionsContainer.innerHTML = "";
-            const keys = ["A", "B", "C", "D"];
-
-            keys.forEach(key => {
-                const optItem = document.createElement("div");
-                optItem.className = "option-item";
-                if (answered) optItem.classList.add("disabled");
-                if (!answered && selectedOpt === key) optItem.classList.add("selected");
-
-                if (answered) {
-                    if (key === q.resposta) {
-                        optItem.classList.add("correct-answer");
-                    } else if (selectedOpt === key && key !== q.resposta) {
-                        optItem.classList.add("incorrect-answer");
-                    }
-                }
-
-                optItem.innerHTML = `
-                    <div class="option-prefix">${key}</div>
-                    <div class="option-text">${q.alternativas[key]}</div>
-                `;
-
-                if (!answered) {
-                    optItem.addEventListener("click", () => selectOption(key));
-                }
-
-                optionsContainer.appendChild(optItem);
-            });
-
-            // Handle action buttons & feedback panel
-            if (answered) {
-                btnSubmit.style.display = "none";
-                btnNext.style.display = "inline-flex";
-
-                feedbackPanel.style.display = "block";
-                const isCorrect = selectedOpt === q.resposta;
-                feedbackPanel.className = `feedback-box ${isCorrect ? 'correct' : 'incorrect'}`;
-
-                feedbackHeader.innerHTML = isCorrect ?
-                    `<span>✅ RESPOSTA CORRETA!</span>` :
-                    `<span>❌ RESPOSTA INCORRETA! (Gabarito: ${q.resposta})</span>`;
-
-                feedbackExplanation.innerHTML = `<strong>Explicação:</strong> ${q.explicacao}`;
-            } else {
-                btnSubmit.style.display = "inline-flex";
-                btnSubmit.disabled = selectedOpt === null;
-                btnNext.style.display = "none";
-                feedbackPanel.style.display = "none";
-            }
-
-            updateDashboard();
-        }
-
-        function selectOption(key) {
-            if (state.isAnswered[state.currentIndex]) return;
-            state.userAnswers[state.currentIndex] = key;
-            saveState();
-            renderQuestion();
-        }
-
-        function submitAnswer() {
-            const currentIdx = state.currentIndex;
-            const selected = state.userAnswers[currentIdx];
-            if (!selected || state.isAnswered[currentIdx]) return;
-
-            const q = QUESTOES[currentIdx];
-            state.isAnswered[currentIdx] = true;
-
-            if (selected === q.resposta) {
-                state.correctCount++;
-            } else {
-                state.incorrectCount++;
-            }
-
-            saveState();
-            renderQuestion();
-        }
-
-        function nextQuestion() {
-            if (state.currentIndex < QUESTOES.length - 1) {
-                state.currentIndex++;
-                saveState();
-                renderQuestion();
-            } else {
-                showResultView();
-            }
-        }
-
-        function showResultView() {
-            switchView(resultView);
-            updateDashboard();
-
-            const total = QUESTOES.length;
-            const correct = state.correctCount;
-            const incorrect = state.incorrectCount;
-            const percent = ((correct / total) * 100).toFixed(1);
-            const errorPercent = ((incorrect / total) * 100).toFixed(1);
-
-            document.getElementById("res-correct").textContent = correct;
-            document.getElementById("res-incorrect").textContent = incorrect;
-            document.getElementById("res-percent").textContent = `${percent}%`;
-            document.getElementById("res-error-percent").textContent = `${errorPercent}%`;
-
-            // Score circle visual
-            const scoreCircle = document.getElementById("score-circle");
-            const angle = (percent / 100) * 360;
-            scoreCircle.style.setProperty("--score-angle", `${angle}deg`);
-
-            // Message badge
-            const resMsgBadge = document.getElementById("res-msg-badge");
-            const pctVal = parseFloat(percent);
-
-            if (pctVal >= 90) {
-                resMsgBadge.textContent = "🏆 Excelente desempenho! Você dominou o conteúdo de TGP!";
-                resMsgBadge.style.backgroundColor = "#dcfce7";
-                resMsgBadge.style.color = "#15803d";
-            } else if (pctVal >= 80) {
-                resMsgBadge.textContent = "🌟 Ótimo desempenho! Você tem sólida compreensão dos temas!";
-                resMsgBadge.style.backgroundColor = "#e0f2fe";
-                resMsgBadge.style.color = "#0369a1";
-            } else if (pctVal >= 70) {
-                resMsgBadge.textContent = "👍 Bom desempenho! Está no caminho certo para a aprovação.";
-                resMsgBadge.style.backgroundColor = "#fef9c3";
-                resMsgBadge.style.color = "#a16207";
-            } else if (pctVal >= 60) {
-                resMsgBadge.textContent = "⚠️ Desempenho razoável. Continue estudando e praticando!";
-                resMsgBadge.style.backgroundColor = "#ffedd5";
-                resMsgBadge.style.color = "#c2410c";
-            } else {
-                resMsgBadge.textContent = "📚 Recomenda-se revisar integralmente o material e refazer o simulado.";
-                resMsgBadge.style.backgroundColor = "#fee2e2";
-                resMsgBadge.style.color = "#b91c1c";
-            }
-        }
-
-        function showReviewView() {
-            switchView(reviewView);
-            const reviewList = document.getElementById("review-list");
-            reviewList.innerHTML = "";
-
-            QUESTOES.forEach((q, idx) => {
-                const userAns = state.userAnswers[idx];
-                const answered = state.isAnswered[idx];
-                const isCorrect = userAns === q.resposta;
-
-                let statusClass = "status-unanswered";
-                let statusBadge =
-                    `<span class="badge" style="background:#e2e8f0; color:#475569;">Não Respondida</span>`;
-
-                if (answered) {
-                    if (isCorrect) {
-                        statusClass = "status-correct";
-                        statusBadge =
-                            `<span class="badge badge-easy" style="background:#d1fae5; color:#065f46;">Acertou</span>`;
-                    } else {
-                        statusClass = "status-incorrect";
-                        statusBadge =
-                            `<span class="badge" style="background:#fee2e2; color:#991b1b;">Errou</span>`;
-                    }
-                }
-
-                const item = document.createElement("div");
-                item.className = `review-item ${statusClass}`;
-                item.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                        <span class="review-q-num">Questão ${q.id} de ${QUESTOES.length} • ${q.topico}</span>
-                        ${statusBadge}
+        <!-- MENU LATERAL DE NAVEGAÇÃO -->
+        <aside id="sidebar"
+            class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+            <!-- Brand -->
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-scale-balanced text-lg"></i>
                     </div>
-                    <p style="font-weight:600; margin-bottom:0.75rem; color:var(--text-main);">${q.pergunta}</p>
-                    <div style="font-size:0.9rem; margin-bottom:0.5rem;">
-                        <div><strong>Sua Escolha:</strong> ${userAns ? `${userAns}) ${q.alternativas[userAns]}` : '<em>Nenhuma alternativa selecionada</em>'}</div>
-                        <div><strong>Gabarito Correto:</strong> ${q.resposta}) ${q.alternativas[q.resposta]}</div>
+                    <div>
+                        <h1
+                            class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">
+                            JurisPrep Pro</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">TGP • Direito de Ação</p>
                     </div>
-                    <div style="font-size:0.85rem; background:#f8fafc; padding:0.75rem; border-radius:6px; border:1px solid #e2e8f0; color:#334155;">
-                        <strong>Explicação:</strong> ${q.explicacao}
+                </div>
+                <button id="closeSidebarBtn"
+                    class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Fluxo de Aprendizagem Badge -->
+            <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Fluxo
+                    Recomendado</p>
+                <div
+                    class="flex items-center justify-between text-[11px] font-semibold text-brand-700 dark:text-brand-300">
+                    <span>Estudar</span>
+                    <i class="fa-solid fa-arrow-right text-[9px] opacity-60"></i>
+                    <span>Simular</span>
+                    <i class="fa-solid fa-arrow-right text-[9px] opacity-60"></i>
+                    <span>Revisar</span>
+                </div>
+            </div>
+
+            <!-- Links de Navegação -->
+            <nav class="flex-1 overflow-y-auto p-4 space-y-1.5" aria-label="Navegação Principal">
+                <button data-nav="dashboard"
+                    class="nav-btn nav-painel w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-left">
+                    <i class="fa-solid fa-gauge-high w-5 text-center"></i>
+                    <span>Painel Principal</span>
+                </button>
+
+                <a href="estudos.html" data-nav="estudos"
+                    class="nav-btn nav-estudos w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-left">
+                    <i class="fa-solid fa-book-open w-5 text-center"></i>
+                    <span>Área de Estudos</span>
+                    <span
+                        class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold">Resumo</span>
+                </a>
+
+                <div class="pt-3 pb-1 px-3">
+                    <span
+                        class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Simulados
+                        (60 Questões)</span>
+                </div>
+
+                <button data-nav="simulado" data-level="facil"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all text-left">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                    <span class="flex-1">Nível Fácil (01–20)</span>
+                    <span id="navBadgeFacil"
+                        class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">0/20</span>
+                </button>
+
+                <button data-nav="simulado" data-level="medio"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all text-left">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                    <span class="flex-1">Nível Médio (21–40)</span>
+                    <span id="navBadgeMedio"
+                        class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">0/20</span>
+                </button>
+
+                <button data-nav="simulado" data-level="dificil"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all text-left">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                    <span class="flex-1">Nível Difícil (41–60)</span>
+                    <span id="navBadgeDificil"
+                        class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">0/20</span>
+                </button>
+
+                <div class="pt-3 pb-1 px-3">
+                    <span
+                        class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Análise
+                        & Fixação</span>
+                </div>
+
+                <button data-nav="revisao"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left">
+                    <i class="fa-solid fa-magnifying-glass-chart w-5 text-center"></i>
+                    <span>Área de Revisão</span>
+                </button>
+
+                <button data-nav="estatisticas"
+                    class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span>Estatísticas & Auditoria</span>
+                </button>
+            </nav>
+
+            <!-- Footer Sidebar -->
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                <div class="bg-slate-100 dark:bg-slate-800/80 rounded-xl p-3">
+                    <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+                        <span class="text-slate-600 dark:text-slate-300">Progresso Total</span>
+                        <span id="sidebarGlobalProgressText"
+                            class="font-mono text-brand-600 dark:text-brand-400">0%</span>
                     </div>
-                `;
-                reviewList.appendChild(item);
-            });
-        }
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="sidebarGlobalProgressBar" class="h-full bg-brand-600 transition-all duration-300"
+                            style="width: 0%"></div>
+                    </div>
+                </div>
 
-        function switchView(viewElement) {
-            [quizView, resultView, reviewView].forEach(v => v.classList.remove("active"));
-            viewElement.classList.add("active");
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        }
+                <button id="themeToggleDesktop"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-moon dark:hidden text-slate-600"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+                    <span class="dark:hidden">Ativar Modo Escuro</span>
+                    <span class="hidden dark:inline">Ativar Modo Claro</span>
+                </button>
+            </div>
+        </aside>
 
-        btnSubmit.addEventListener("click", submitAnswer);
-        btnNext.addEventListener("click", nextQuestion);
+        <!-- ÁREA PRINCIPAL DE CONTEÚDO -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+            <!-- As views são renderizadas dinamicamente aqui -->
+            <div id="viewContainer" class="fade-in"></div>
+        </main>
+    </div>
 
-        // Reset handlers with confirmation modal
-        function openResetModal() {
-            resetModal.classList.add("active");
-        }
+    <!-- ===================================================================== -->
+    <!-- LÓGICA COMPLETA DA PLATAFORMA (RESUMOS + 60 QUESTÕES + ENGINE)        -->
+    <!-- ===================================================================== -->
 
-        function closeResetModal() {
-            resetModal.classList.remove("active");
-        }
-
-        document.getElementById("btn-header-reset").addEventListener("click", openResetModal);
-        btnReset.addEventListener("click", openResetModal);
-        document.getElementById("btn-res-restart").addEventListener("click", openResetModal);
-        document.getElementById("btn-modal-cancel").addEventListener("click", closeResetModal);
-
-        document.getElementById("btn-modal-confirm").addEventListener("click", () => {
-            clearState();
-            closeResetModal();
-            renderQuestion();
-        });
-
-        // Navigation to review handlers
-        document.getElementById("btn-header-review").addEventListener("click", showReviewView);
-        document.getElementById("btn-res-review").addEventListener("click", showReviewView);
-        document.getElementById("btn-close-review").addEventListener("click", () => {
-            if (state.currentIndex >= QUESTOES.length) {
-                showResultView();
-            } else {
-                switchView(quizView);
-            }
-        });
-
-        // Initialize App on Load
-        window.addEventListener("DOMContentLoaded", () => {
-            loadState();
-            if (state.currentIndex >= QUESTOES.length) {
-                showResultView();
-            } else {
-                renderQuestion();
-            }
-        });
-    </script>
+    <script src="app.js" defer></script>
 </body>
 
 </html>
