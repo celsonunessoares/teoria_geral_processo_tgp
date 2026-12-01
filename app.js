@@ -2811,10 +2811,10 @@
               </div>
             </div>
 
-            <!-- Mapa Navegável das 20 Questões do Nível -->
+            <!-- Mapa Navegável das 60 Questões -->
             <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 mb-2.5">
-                <span class="font-semibold">Navegação rápida do bloco:</span>
+                <span class="font-semibold">Navegação rápida das 60 questões:</span>
                 <div class="flex flex-wrap items-center gap-3">
                   <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Acerto</span>
                   <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Erro</span>
@@ -2822,9 +2822,10 @@
                 </div>
               </div>
               <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
-                ${levelQuestions.map((lq, idx) => {
+                ${[...RAW_QUESTIONS].sort((a, b) => a.number - b.number).map(lq => {
                   const st = appState.progress[lq.id].status;
-                  const isCurrent = idx === qIndex;
+                  const questionIndex = RAW_QUESTIONS.filter(q => q.level === lq.level).findIndex(q => q.id === lq.id);
+                  const isCurrent = lq.id === question.id;
                   let pillClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
                   if (st === 'correct') pillClass = 'bg-emerald-500 text-white border-emerald-600';
                   else if (st === 'wrong') pillClass = 'bg-rose-500 text-white border-rose-600';
@@ -2833,7 +2834,7 @@
                   const ringClass = isCurrent ? 'ring-2 ring-brand-600 dark:ring-brand-400 ring-offset-1 dark:ring-offset-slate-900 scale-105' : 'opacity-90 hover:opacity-100';
 
                   return `
-                    <button onclick="goToQuestionIndex('${levelKey}', ${idx})" title="Questão ${String(lq.number).padStart(2, '0')}" class="h-9 rounded-lg border text-xs font-mono font-bold transition-all flex items-center justify-center ${pillClass} ${ringClass}">
+                    <button onclick="goToQuestionIndex('${lq.level}', ${questionIndex})" title="Questão ${String(lq.number).padStart(2, '0')}" class="h-9 rounded-lg border text-xs font-mono font-bold transition-all flex items-center justify-center ${pillClass} ${ringClass}">
                       ${String(lq.number).padStart(2, '0')}
                     </button>
                   `;
